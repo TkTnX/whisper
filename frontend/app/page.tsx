@@ -1,5 +1,5 @@
 import { StoriesCards } from '@/widgets'
-import { StarsIcon } from 'lucide-react'
+import { RotateCw, Shuffle, StarsIcon } from 'lucide-react'
 
 export default function Home() {
 	return (
@@ -15,8 +15,12 @@ export default function Home() {
 					</h1>
 					<p className='text-xl'>Листай, оценивай, делись эмоциями</p>
 				</div>
-      </div>
-      <StoriesCards />
+			</div>
+			<StoriesCards />
+			<button className='mx-auto mt-10 flex items-center justify-center gap-3 rounded-3xl bg-black/30 px-5 py-3 text-white'>
+				<Shuffle /> <span>Случайная история</span>{' '}
+				<RotateCw className='text-accent' />
+			</button>
 		</section>
 	)
 }

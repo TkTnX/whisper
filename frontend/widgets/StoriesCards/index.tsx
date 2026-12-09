@@ -1,9 +1,18 @@
 'use client'
 
+import {
+	ArrowLeft,
+	ArrowRight,
+	Clock,
+	Heart,
+	HeartCrack,
+	MoreHorizontal,
+	Tag
+} from 'lucide-react'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 import { useState } from 'react'
 
-const initialCards = Array.from({ length: 13 }, (_, i) => ({
+const initialCards = Array.from({ length: 5 }, (_, i) => ({
 	id: i + 1,
 	title: `CARD ${i + 1}`
 }))
@@ -12,11 +21,15 @@ export const StoriesCards = () => {
 	const [cards, setCards] = useState(initialCards)
 	const x = useMotionValue(0)
 
-	const rotate = useTransform(x, [-200, 200], [-20, 20])
-	const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0, 1, 1, 1, 0])
+	const rotate = useTransform(x, [-600, 600], [-40, 40])
+	const opacity = useTransform(
+		x,
+		[-400, -100, 0, 100, 400],
+		[0.1, 1, 1, 1, 0.1]
+	)
 
-	const likeOpacity = useTransform(x, [0, 100], [0, 1])
-	const dislikeOpacity = useTransform(x, [-100, 0], [1, 0])
+	const likeOpacity = useTransform(x, [0, 100], [0.5, 1])
+	const dislikeOpacity = useTransform(x, [-100, 0], [1, 0.5])
 
 	const onSwipe = (id: number, direction: 'like' | 'dislike') => {
 		console.log(direction, id)
@@ -24,13 +37,21 @@ export const StoriesCards = () => {
 	}
 
 	return (
-		<div className='relative max-h-200 max-w-200'>
+		<div className='relative mx-auto mt-5 max-h-200 min-h-170 max-w-170'>
 			{cards.map((card, i) => (
 				<motion.div
 					key={i}
-					className='absolute inset-0 flex cursor-grab items-center justify-center rounded-2xl border bg-white text-3xl font-bold shadow-xl active:cursor-grabbing'
-					style={{ x, rotate, opacity, zIndex: 100 - i }}
+					className='absolute inset-0 cursor-grab rounded-2xl border border-[#ffb18e]/50 p-10 shadow-xl backdrop-blur-3xl active:cursor-grabbing'
+					style={{
+						x: i === 0 ? x : 0,
+						opacity: i === 0 ? opacity : 1,
+						zIndex: 100 - i,
+						rotate:
+							i === 0 ? rotate : i % 2 === 0 ? 1.1 * i : -1.1 * i,
+						pointerEvents: i === 0 ? 'all' : 'none'
+					}}
 					drag='x'
+
 					dragConstraints={{ left: 0, right: 0 }}
 					dragElastic={0.8}
 					onDragEnd={(_, info) => {
@@ -42,21 +63,69 @@ export const StoriesCards = () => {
 					}}
 					whileDrag={{ scale: 1.05 }}
 				>
-					<motion.div
-						className='absolute top-10 right-8 text-2xl text-green-500'
-						style={{ opacity: likeOpacity }}
-					>
-						LIKE
-					</motion.div>
-					<motion.div
-						className='absolute top-10 left-8 text-2xl text-red-500'
-						style={{ opacity: dislikeOpacity }}
-					>
-						DISLIKE
-					</motion.div>
-					{card.title}
+					<div className='flex h-full flex-col justify-between'>
+						<div className='flex items-center justify-between text-sm'>
+							<div className='flex items-center gap-1 rounded-xl bg-black/30 px-4 py-2'>
+								<Tag size={16} className='text-white' />
+								<p>Жизнь</p>
+							</div>
+							<div className='flex items-center gap-1'>
+								<Clock />
+								<p>2 ч. назад</p>
+							</div>
+						</div>
+						<div>
+							<h2 className='mb-10 text-3xl font-normal text-white'>
+								Иногда мне кажется, что я слишком много думаю...
+							</h2>
+							<p className='mb-10'>
+								Но потом понимаю - именно это делает меня
+								особенным. Я замечаю маленькие детали, которые
+								другие пропускают.
+							</p>
+							<div className='border-t-text flex items-center justify-between border-t pt-4'>
+								<div className='flex items-center gap-10'>
+									<button className='text-red flex items-center gap-3 font-semibold'>
+										<Heart className='fill-red' />
+										<span>12.8K</span>
+									</button>
+									<button className='flex items-center gap-3 font-semibold'>
+										<HeartCrack className='' />
+										<span>3.1K</span>
+									</button>
+								</div>
+								<button className='rounded-2xl bg-black/20 px-3 py-1'>
+									<MoreHorizontal />
+								</button>
+							</div>
+						</div>
+					</div>
 				</motion.div>
 			))}
+			<motion.div
+				className='absolute top-1/2 -right-50 -translate-y-1/2'
+				style={{ opacity: likeOpacity }}
+			>
+				<p className='text-orange/50'>
+					Проведи вправо <br />{' '}
+					<span className='text-orange'>- лайк</span>
+				</p>
+				<button className='border-orange mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
+					<ArrowRight size={32} className='text-orange' />
+				</button>
+			</motion.div>
+			<motion.div
+				className='absolute top-1/2 -left-50 -translate-y-1/2'
+				style={{ opacity: dislikeOpacity }}
+			>
+				<p className='text-red/50'>
+					Проведи влево <br />{' '}
+					<span className='text-red'>- дизлайк</span>
+				</p>
+				<button className='border-red mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
+					<ArrowLeft size={32} className='text-red' />
+				</button>
+			</motion.div>
 		</div>
 	)
 }
