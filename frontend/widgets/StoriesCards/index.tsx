@@ -41,7 +41,7 @@ export const StoriesCards = () => {
 			{cards.map((card, i) => (
 				<motion.div
 					key={i}
-					className='absolute inset-0 cursor-grab rounded-2xl border border-[#ffb18e]/50 p-10 shadow-xl backdrop-blur-3xl active:cursor-grabbing'
+					className='absolute inset-0  cursor-grab rounded-2xl border border-[#ffb18e]/50 p-10 shadow-xl backdrop-blur-3xl active:cursor-grabbing'
 					style={{
 						x: i === 0 ? x : 0,
 						opacity: i === 0 ? opacity : 1,
@@ -64,8 +64,8 @@ export const StoriesCards = () => {
 					whileDrag={{ scale: 1.05 }}
 				>
 					<div className='flex h-full flex-col justify-between'>
-						<div className='flex items-center justify-between text-sm'>
-							<div className='flex items-center gap-1 rounded-xl bg-black/30 px-4 py-2'>
+						<div className='flex flex-wrap items-center justify-between gap-3 text-sm'>
+							<div className='flex flex-1 items-center justify-center gap-1 rounded-xl bg-black/30 px-4 py-2 sm:flex-0'>
 								<Tag size={16} className='text-white' />
 								<p>Жизнь</p>
 							</div>
@@ -75,16 +75,16 @@ export const StoriesCards = () => {
 							</div>
 						</div>
 						<div>
-							<h2 className='mb-10 text-3xl font-normal text-white'>
+							<h2 className='mb-10 text-xl font-normal text-white sm:text-3xl'>
 								Иногда мне кажется, что я слишком много думаю...
 							</h2>
-							<p className='mb-10'>
+							<p className='mb-10 text-sm sm:text-base'>
 								Но потом понимаю - именно это делает меня
 								особенным. Я замечаю маленькие детали, которые
 								другие пропускают.
 							</p>
-							<div className='border-t-text flex items-center justify-between border-t pt-4'>
-								<div className='flex items-center gap-10'>
+							<div className='border-t-text flex flex-wrap items-center justify-between gap-3 border-t pt-4'>
+								<div className='flex items-center gap-3 sm:gap-10'>
 									<button className='text-red flex items-center gap-3 font-semibold'>
 										<Heart className='fill-red' />
 										<span>12.8K</span>
@@ -102,30 +102,32 @@ export const StoriesCards = () => {
 					</div>
 				</motion.div>
 			))}
-			<motion.div
-				className='absolute top-1/2 -right-50 -translate-y-1/2'
-				style={{ opacity: likeOpacity }}
-			>
-				<p className='text-orange/50'>
-					Проведи вправо <br />{' '}
-					<span className='text-orange'>- лайк</span>
-				</p>
-				<button className='border-orange mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
-					<ArrowRight size={32} className='text-orange' />
-				</button>
-			</motion.div>
-			<motion.div
-				className='absolute top-1/2 -left-50 -translate-y-1/2'
-				style={{ opacity: dislikeOpacity }}
-			>
-				<p className='text-red/50'>
-					Проведи влево <br />{' '}
-					<span className='text-red'>- дизлайк</span>
-				</p>
-				<button className='border-red mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
-					<ArrowLeft size={32} className='text-red' />
-				</button>
-			</motion.div>
+			<div className='absolute -bottom-60 hidden w-full flex-row-reverse justify-between lg:flex'>
+				<motion.div
+					className='top-1/2 -right-50 2xl:absolute 2xl:-translate-y-1/2'
+					style={{ opacity: likeOpacity }}
+				>
+					<p className='text-orange/50'>
+						Проведи вправо <br />{' '}
+						<span className='text-orange'>- лайк</span>
+					</p>
+					<button className='border-orange mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
+						<ArrowRight size={32} className='text-orange' />
+					</button>
+				</motion.div>
+				<motion.div
+					className='top-1/2 -left-50 2xl:absolute 2xl:-translate-y-1/2'
+					style={{ opacity: dislikeOpacity }}
+				>
+					<p className='text-red/50'>
+						Проведи влево <br />{' '}
+						<span className='text-red'>- дизлайк</span>
+					</p>
+					<button className='border-red mt-3 flex h-20 w-20 items-center justify-center rounded-full border backdrop-blur-3xl'>
+						<ArrowLeft size={32} className='text-red' />
+					</button>
+				</motion.div>
+			</div>
 		</div>
 	)
 }

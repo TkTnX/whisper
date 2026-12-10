@@ -1,7 +1,7 @@
 'use client'
 import { NAV_ITEMS } from '@/shared/constants'
 import { cn } from 'cn'
-import { Shield } from 'lucide-react'
+import { Menu, Shield } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
 export const Sidebar = () => {
 	const pathname = usePathname()
 	return (
-		<aside className='flex h-[calc(100vh-64px)] min-w-80 flex-col rounded-2xl px-8 py-5 backdrop-blur-3xl'>
+		<aside className='flex h-fit justify-between rounded-2xl px-8 py-5 backdrop-blur-3xl sm:min-w-80 lg:h-auto lg:flex-col lg:justify-start'>
 			<Link href={'/'} className='flex items-center gap-3'>
 				<Image
 					src={'/images/icons/whisper-butterfly.svg'}
@@ -17,7 +17,7 @@ export const Sidebar = () => {
 					height={60}
 					alt='Лого'
 				/>
-				<div>
+				<div className='hidden sm:block'>
 					<p className='text-xl tracking-widest text-[#fbe1d7]'>
 						WHISPER
 					</p>
@@ -25,10 +25,14 @@ export const Sidebar = () => {
 				</div>
 			</Link>
 
-			<nav className='mt-8'>
+			<button className='block lg:hidden'>
+				<Menu size={32} className='text-orange' />
+			</button>
+
+			<nav className='mt-8 hidden lg:block'>
 				<ul className='grid gap-3'>
 					{NAV_ITEMS.map(item => {
-						const isActive = pathname.includes(item.href)
+						const isActive = pathname === item.href
 
 						return (
 							<li key={item.href}>
@@ -61,7 +65,7 @@ export const Sidebar = () => {
 					})}
 				</ul>
 			</nav>
-			<div className='mt-8 flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-5'>
+			<div className='mt-8 hidden flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-5 xl:flex'>
 				<Shield strokeWidth={4} className='text-accent' />
 				<h4 className='mt-4 font-bold text-white'>
 					Полная анонимность
@@ -71,7 +75,7 @@ export const Sidebar = () => {
 					тебя на душе.
 				</p>
 			</div>
-			<p className='mt-auto text-center text-xs'>
+			<p className='mt-auto hidden text-center text-xs xl:block'>
 				Спасибо, что делишься <br /> своими историями ❤
 			</p>
 		</aside>

@@ -4,7 +4,7 @@ import { RotateCw, Shuffle, StarsIcon } from 'lucide-react'
 export default function Home() {
 	return (
 		<section>
-			<div className='flex items-center justify-center gap-4'>
+			<div className='hidden flex-col items-center justify-center gap-4 md:flex lg:flex-row'>
 				<StarsIcon
 					size={48}
 					className='fill-accent stroke-transparent'

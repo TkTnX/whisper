@@ -13,18 +13,18 @@ const AddStoryPage = () => {
 			<div className='flex items-center gap-4'>
 				<div className='flex items-center gap-5 text-center'>
 					<Link
-						className='border-text flex h-13 w-13 items-center justify-center rounded-full border backdrop-blur-3xl'
+						className='border-text flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-3xl sm:h-13 sm:w-13'
 						href={'/'}
 					>
 						<ArrowLeft />
 					</Link>
-					<h1 className='text-3xl font-bold text-white'>
+					<h1 className='text-xl font-bold text-white sm:text-2xl md:text-3xl'>
 						Истории людей со всего мира
 					</h1>
 				</div>
 			</div>
-			<div className='mt-20 flex w-full gap-4'>
-				<div className='from-orange/20 min-w-150 rounded-2xl bg-linear-to-br via-transparent via-15% p-10 backdrop-blur-3xl'>
+			<div className='mt-20 flex w-full flex-col gap-4 xl:flex-row'>
+				<div className='from-orange/20 rounded-2xl bg-linear-to-br via-transparent via-15% p-4 backdrop-blur-3xl md:p-10 2xl:min-w-150'>
 					<div className='flex items-center gap-2 text-lg text-white'>
 						<ImageIcon size={32} />
 						<span>Обложка истории</span>
@@ -40,7 +40,7 @@ const AddStoryPage = () => {
 						</div>
 					</label>
 				</div>
-				<div className='from-orange/20 flex flex-1 flex-col gap-10 rounded-2xl bg-linear-to-tr via-transparent via-15% p-10 backdrop-blur-3xl'>
+				<div className='from-orange/20 flex flex-1 flex-col gap-10 rounded-2xl bg-linear-to-tr via-transparent via-15% p-4 backdrop-blur-3xl md:p-10'>
 					<label className='block cursor-pointer'>
 						<div className='flex items-center gap-2 text-lg text-white'>
 							<CaseSensitive size={32} />
@@ -94,6 +94,9 @@ const AddStoryPage = () => {
 					</div>
 				</div>
 			</div>
+			<button className='bg-accent/60 mt-5 ml-auto flex w-fit rounded-2xl px-4 py-3 text-center text-xl text-white transition-all hover:opacity-80'>
+				Опубликовать
+			</button>
 		</section>
 	)
 }
