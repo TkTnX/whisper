@@ -23,3 +23,4 @@ export const NAV_ITEMS = [
         label: "О проекте"
     },
 ]
+

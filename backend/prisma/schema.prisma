@@ -1,0 +1,23 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  url = env("DATABASE_URL")
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Story {
+  id String @id @default(uuid())
+  image String?
+  title String
+  text String
+  tags String[]
+
+  likes Int @default(0)
+  dislikes Int @default(0)
+
+  createdAt DateTime @default(now())
+}

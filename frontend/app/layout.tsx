@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang='ru' className={`${font.className} h-full antialiased`}>
-			<body className='text-text overflow-x-hidden flex h-full min-h-full flex-col gap-10 bg-[url("/images/bg.jpg")] bg-center bg-no-repeat p-4 md:p-8 lg:flex-row'>
+			<body className='text-text flex min-h-full flex-col gap-10 overflow-x-hidden bg-[url("/images/bg.jpg")] bg-center bg-no-repeat p-4 md:p-8 lg:flex-row'>
 				<Sidebar />
 				<main className='flex-1'>{children}</main>
 			</body>

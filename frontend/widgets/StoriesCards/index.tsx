@@ -41,7 +41,7 @@ export const StoriesCards = () => {
 			{cards.map((card, i) => (
 				<motion.div
 					key={i}
-					className='absolute inset-0  cursor-grab rounded-2xl border border-[#ffb18e]/50 p-10 shadow-xl backdrop-blur-3xl active:cursor-grabbing'
+					className='absolute inset-0 cursor-grab rounded-2xl border border-[#ffb18e]/50 p-10 shadow-xl backdrop-blur-3xl active:cursor-grabbing'
 					style={{
 						x: i === 0 ? x : 0,
 						opacity: i === 0 ? opacity : 1,
@@ -102,9 +102,9 @@ export const StoriesCards = () => {
 					</div>
 				</motion.div>
 			))}
-			<div className='absolute -bottom-60 hidden w-full flex-row-reverse justify-between lg:flex'>
+			<div className='absolute -bottom-60 hidden w-full -translate-y-1/2 flex-row-reverse justify-between lg:flex xl:bottom-1/2'>
 				<motion.div
-					className='top-1/2 -right-50 2xl:absolute 2xl:-translate-y-1/2'
+					className='xl:absolute xl:-right-40 2xl:-right-50'
 					style={{ opacity: likeOpacity }}
 				>
 					<p className='text-orange/50'>
@@ -116,7 +116,7 @@ export const StoriesCards = () => {
 					</button>
 				</motion.div>
 				<motion.div
-					className='top-1/2 -left-50 2xl:absolute 2xl:-translate-y-1/2'
+					className='xl:absolute xl:-left-30 2xl:-left-50'
 					style={{ opacity: dislikeOpacity }}
 				>
 					<p className='text-red/50'>
