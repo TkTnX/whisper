@@ -1,22 +1,27 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import {ConfigService} from "@nestjs/config"
+import { ConfigService } from '@nestjs/config';
 import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
-  const configService = new ConfigService()
+  const configService = new ConfigService();
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalPipes(new ValidationPipe({
-    transform: true,
-    whitelist: true,
-    forbidNonWhitelisted: true
-  }))
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
 
-  const PORT = configService.getOrThrow('PORT') ?? 3000
+  app.enableCors({
+    origin: process.env.CLIENT_URL,
+    credentials: true
+  });
+
+  const PORT = configService.getOrThrow('PORT') ?? 3000;
   await app.listen(PORT);
 
-
-
-  console.log(`Сервер запущен на порту: ${PORT}`)
+  console.log(`Сервер запущен на порту: ${PORT}`);
 }
 bootstrap();

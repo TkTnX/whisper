@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpStatus,
   ParseFilePipeBuilder,
   Post,
@@ -15,6 +16,12 @@ import { Multer } from 'multer';
 @Controller('stories')
 export class StoryController {
   public constructor(private readonly storyService: StoryService) {}
+
+  @Get()
+  public getStories() {
+    return this.storyService.getStories()
+    }
+
 
   @Post()
   @UseInterceptors(FileInterceptor('file'))

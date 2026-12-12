@@ -1,9 +1,10 @@
 'use client'
-import { QueryClientProvider } from "@tanstack/react-query"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-export const Providers = ({children}: {children: React.ReactNode}) => {
+export const Providers = ({ children }: { children: React.ReactNode }) => {
+  const queryClient = new QueryClient()
   return (
-      <QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
           {children}
     </QueryClientProvider>
   )
