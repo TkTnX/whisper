@@ -1,1 +1,1 @@
-export * from './cards.api'
+export * from './stories.api'

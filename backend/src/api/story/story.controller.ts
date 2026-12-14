@@ -11,7 +11,8 @@ import {
 import { StoryService } from './story.service';
 import { CreateStoryDTO } from '@/src/api/story/dto';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { Multer } from 'multer';
+import { diskStorage, Multer } from 'multer';
+import { extname } from 'node:path';
 
 @Controller('stories')
 export class StoryController {
@@ -19,24 +20,27 @@ export class StoryController {
 
   @Get()
   public getStories() {
-    return this.storyService.getStories()
-    }
-
+    return this.storyService.getStories();
+  }
 
   @Post()
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './upload',
+        filename: (req, file, cb) => {
+          const uniqueName =
+            `${Date.now()}-${Math.round(Math.random() * 1e9)}` +
+            extname(file.originalname);
+
+          cb(null, uniqueName);
+        },
+      }),
+    }),
+  )
   public createStory(
     @Body() dto: CreateStoryDTO,
-    @UploadedFile(
-      new ParseFilePipeBuilder()
-        .addMaxSizeValidator({ maxSize: 5 * 1024 * 1024 })
-        .addFileTypeValidator({ fileType: /^image\/(jpeg|png|webp)$/ })
-        .build({
-          errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
-          fileIsRequired: false,
-        }),
-    )
-    file: Express.Multer.File,
+    @UploadedFile() file: Express.Multer.File,
   ) {
     return this.storyService.createStory(dto, file);
   }

@@ -1,20 +1,37 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
-};
+	/* config options here */
+	images: {
+		remotePatterns: [
+			{
+				protocol: 'http',
+				hostname: 'localhost',
+				port: '3333'
+			},
+			{
+				protocol: 'https',
+				hostname: '**'
+			},
+			{
+				protocol: 'http',
+				hostname: '**'
+			}
+		]
+	},
+	experimental: {
+		agentFeedback: true
+	},
+	cacheComponents: true,
+	partialPrefetching: true,
+	turbopack: {
+		rules: {
+			'*.css': {
+				loaders: ['@tailwindcss/turbopack'],
+				as: '*.css'
+			}
+		}
+	}
+}
 
-export default nextConfig;
+export default nextConfig
